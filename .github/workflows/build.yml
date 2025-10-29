@@ -1,0 +1,27 @@
+name: SonarCloud Scan
+
+on:
+  push:
+    branches:
+      - main # Run on pushes to the main branch
+  pull_request:
+    types: [opened, synchronize, reopened] # Run on pull requests
+
+jobs:
+  sonarcloud:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Mandatory for SonarCloud analysis
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@v2.2.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Provided by GitHub
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}   # The secret you created
+        with:
+          # The project key and organization are provided by SonarCloud in the setup process
+          args: >
+            -Dsonar.projectKey=DrunkShiro_test_demo
+            -Dsonar.organization=drunkshiro
